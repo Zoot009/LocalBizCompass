@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-chivo);
+  --font-display: var(--font-chivo);
+  --font-heading: var(--font-chivo);
+  --font-mono: var(--font-chivo-mono);
+  --color-blueprint: var(--blueprint);
+  --color-blueprint-deep: var(--blueprint-deep);
+  --color-cyan: var(--cyan);
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
+  --color-signal-dark: var(--signal-dark);
+  --color-signal-text: var(--signal-text);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-tint: var(--tint);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+}
+
+:root {
+  /* Drafting blue for the grid-paper sheets, pale cyan for line art on it, safety orange for actions only. */
+  --blueprint: #0e3a66;
+  --blueprint-deep: #092847;
+  --cyan: #a5dcff; /* 7.9:1 on --blueprint */
+  --ink: #0b2240;
+  --signal: #ff6b1a; /* buttons carry --ink text: 5.9:1 (white would fail) */
+  --signal-dark: #ea5a0b;
+  --signal-text: #b93d06; /* orange as text on white: 5.6:1 */
+
+  --primary: var(--blueprint);
+  --primary-dark: var(--blueprint-deep);
+  --primary-foreground: #ffffff;
+  --tint: #eef5fb; /* pale wash for panels and inputs on white */
+  --ring: var(--signal);
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --secondary: var(--tint);
+  --secondary-foreground: var(--ink);
+  --accent: var(--tint);
+  --accent-foreground: var(--ink);
+  --muted: #e4edf5;
+  --muted-foreground: #4a6075; /* 6.5:1 on white */
+  --destructive: #c0262d;
+  --border: #c9d9e8;
+  --input: #9db4ca;
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3 {
+    font-weight: 750;
+    letter-spacing: -0.022em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+/* Grid paper: fine 24px squares with a heavier line every 96px. */
+@utility bg-grid {
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(rgb(165 220 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(165 220 255 / 0.16) 1px, transparent 1px),
+    linear-gradient(rgb(165 220 255 / 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(165 220 255 / 0.065) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* The same squares, faint blue on white, for spec sheets. */
+@utility bg-grid-light {
+  background-color: #fbfdff;
+  background-image:
+    linear-gradient(rgb(14 58 102 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(14 58 102 / 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Scale-ruler ticks along the bottom edge, in the current text colour. */
+@utility ruler {
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px);
+  background-size: 100% 100%, 100% 45%;
+  background-repeat: no-repeat;
+  background-position: left bottom, left bottom;
+}
+
+/* Section hatching for empty drawing areas (image placeholders). */
+@utility hatch {
+  background-color: var(--blueprint);
+  background-image: repeating-linear-gradient(135deg, rgb(165 220 255 / 0.18) 0 1px, transparent 1px 9px);
+}
+
+/* Spec forms number their fields: 01, 02, 03… */
+.spec-form {
+  counter-reset: field;
+}
+.spec-form .field-label::before {
+  counter-increment: field;
+  content: counter(field, decimal-leading-zero);
+  margin-right: 0.6rem;
+  font-family: var(--font-chivo-mono);
+  font-weight: 500;
+  color: var(--signal-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
